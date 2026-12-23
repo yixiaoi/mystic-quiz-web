@@ -173,7 +173,9 @@ main:has(#home){padding-block:0}#home{--gap:clamp(46px,9.5svh,112px);display:fle
 #go1{position:sticky;z-index:2;bottom:0;gap:16px;margin:14px 0 0;padding:8px 4px calc(12px + env(safe-area-inset-bottom)) 0;border-top:1px solid var(--umi-line);background:var(--umi-bg)}
 #go1 .ink{margin-left:0;min-height:46px}
 #go1 .ink:disabled{opacity:.35;cursor:default}
-#answer-status{margin-right:auto;color:var(--umi-soft);font:400 14px/1.35 var(--umi-pix);white-space:nowrap}
+.quiz-feedback{display:grid;gap:2px;margin-right:auto;color:var(--umi-soft);font:400 14px/1.35 var(--umi-pix);white-space:nowrap}
+.quiz-scroll-note{color:var(--umi-ink)}
+#tip .quiz-scroll-note{margin-inline-start:.6em}
 @media(min-width:980px){
   .quiz-layout{grid-template-columns:minmax(248px,1fr) minmax(0,1.85fr);gap:clamp(24px,3.2vw,44px);align-items:start}
   #quiz #card{position:sticky;top:18px;margin-right:4px;padding:22px;box-shadow:5px 5px 0 var(--umi-ink)}
@@ -385,12 +387,14 @@ const LASTO={Q1:'G',Q2:'H',R:'T'},GRP={R:[['他相信什么','ADEHKR'],['他怎�
 const shuf=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const order=t=>{S.or??={};if(S.or[t.k]?.flatMap(x=>x[1]).length!==t.o.length){const z=LASTO[t.k],g=GRP[t.k];S.or[t.k]=g?[...shuf(g.map((x,i)=>i)).map(i=>[i,shuf([...g[i][1]])]),[-1,[z]]]:[[-1,[...shuf(t.o.map(o=>o[0]).filter(k=>k!==z)),...(z?[z]:[])]]];keep()}return S.or[t.k]};
 const answerCount=n=>n?`已选 ${n} 项`:'未选择';
+const quizTip=text=>`<p id="tip">${text}<span id="question-scroll-note" class="quiz-scroll-note" hidden></span></p>`;
 const quizHeading=(category,title,prompt='')=>`<div id="card">
  <div class="ch"><span class="chip">${slot('c-'+category)}${category===4?'选一句话':D.C[category]}</span></div>
  <h2 class="qh" tabindex="-1">${title}</h2>${prompt?`<p id="q" class="s">${prompt}</p>`:''}
  </div>`;
 const quizActions=(count,secondary,action,label,enabled)=>`<div id="go1">
- <span id="answer-status" role="status">${answerCount(count)}</span>${secondary}
+ <div class="quiz-feedback"><span id="answer-status" role="status">${answerCount(count)}</span>
+  <span id="dock-scroll-note" class="quiz-scroll-note" hidden></span></div>${secondary}
  <button class="ink" data-go="${action}" ${enabled?'':'disabled'}>${label}</button></div>`;
 const V={
 home(){const go=S&&!S.done&&S.i>0,fin=S&&S.done;return`<div id="home"><header id="hd"><h1><span>哪位神秘学者</span><span>与你最相似？</span></h1><p class="sub px"><span>当前 ${D.P.length} 位神秘学人物</span> · <span>${D.G.length} 个方向</span> · <span>${N} 道题</span></p></header><div id="deck" role="group" aria-label="神秘学者卡片，左右滑动可以换人"><div class="kph"><i></i><i></i><i></i><i></i><i></i></div></div><div class="kars"><button class="kar" data-d="-1" aria-label="上一张"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M7 1h2v2H7v2H5v2h2v2h2v2H7V9H5V7H3V5h2V3h2z"/></svg></button><button class="kar" data-d="1" aria-label="下一张"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M5 1H3v2h2v2h2v2H5v2H3v2h2V9h2V7h2V5H7V3H5z"/></svg></button></div><label class="stats-opt"><input type="checkbox" id="share-stats" checked>允许将这次新测试的选项和结果计入统计</label><div class="row go">${go?`<button class="ink" data-go="cont">继续答题（第 ${S.i+1} 题）</button>`:''}${fin?`<button class="ink" data-go="cont">${S.pick?'查看我的结果':'继续：选一句话'}</button>`:''}<button class="${go||fin?'':'ink'}" data-go="start">${go||fin?'重新开始':'开始测试'}</button></div><p class="all"><a class="px" href="#people">查看当前 ${D.P.length} 位神秘学人物</a></p></div>`},
@@ -411,7 +415,7 @@ quiz(){if(!S)return V.home();if(S.done)return V.result();
   <div class="quiz-layout">
    ${quizHeading(t.c,t.h,pg?'':mark(t.q,D.K[t.k].q))}
    <div class="quiz-answers">
-    <p id="tip">${TIP(t)}</p>
+    ${quizTip(TIP(t))}
     <div id="opt" class="${!x&&t.o.length>=8?'many':''}">${options}</div>
     ${quizActions(v.length,skip,'next',label,v.length||x)}
    </div>
@@ -430,7 +434,7 @@ choose(){const b=board(D,input());if(b.n<5)return`<h2>还不够</h2><p class="le
   <div id="bar"><i style="width:100%"></i></div>
   <div class="quiz-layout">
    ${quizHeading(4,'凭借直觉选最先打动你的那一句。')}
-   <div class="quiz-answers"><p id="tip">只能选一句。</p>
+   <div class="quiz-answers">${quizTip('只能选一句。')}
     <div id="opt" class="say1">${quotes}</div>
     ${quizActions(S.w==null?0:1,swap,'reveal','就是这句',S.w!=null)}
    </div>
@@ -458,9 +462,35 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a&&!e
 /* 长介绍和链接在 more.js 里 */
 let MW=0;const more=f=>{if(D.P[0].tx)return f&&f();if(!MW){MW=document.createElement('script');MW.src='more.js';MW.addEventListener('load',()=>{for(const p of D.P)Object.assign(p,window.UMI_MORE[p.id])});MW.addEventListener('error',()=>{MW.remove();MW=0;const w=$('#wait');if(w)w.textContent='没能打开，请检查网络后刷新页面。'});document.head.append(MW)}f&&MW.addEventListener('load',f,{once:true})};
 addEventListener('load',()=>{setTimeout(()=>{more();new Image().src='thumbs.webp';new Image().src='school.png'},500)});
-function show(){const h=location.hash.slice(1)||'home',p=h.match(/^p-(\w+)$/);if((p&&PI[p[1]]||h==='quiz'&&S?.done&&S.pick)&&!D.P[0].tx){M.innerHTML='<p id="wait" class="px soft" style="text-align:center;padding:20vh 0">正在打开…</p>';more(show);return}let n=h;if(p&&PI[p[1]]){M.innerHTML=V.person(p[1]);n='people'}else{if(!['home','quiz','people'].includes(h)||h==='quiz'&&!S)n='home';M.innerHTML=V[n]()}document.body.classList.toggle('doing',n==='quiz'&&!(S.done&&S.pick));if(n==='quiz')n='home';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));deck();scrollTo(0,!NAV&&FROM&&FROM!==h?POS[h]||0:0);NAV=0;FROM=h}
+function show(){const h=location.hash.slice(1)||'home',p=h.match(/^p-(\w+)$/);if((p&&PI[p[1]]||h==='quiz'&&S?.done&&S.pick)&&!D.P[0].tx){M.innerHTML='<p id="wait" class="px soft" style="text-align:center;padding:20vh 0">正在打开…</p>';more(show);return}let n=h;if(p&&PI[p[1]]){M.innerHTML=V.person(p[1]);n='people'}else{if(!['home','quiz','people'].includes(h)||h==='quiz'&&!S)n='home';M.innerHTML=V[n]()}document.body.classList.toggle('doing',n==='quiz'&&!(S.done&&S.pick));if(n==='quiz')n='home';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));deck();scrollTo(0,!NAV&&FROM&&FROM!==h?POS[h]||0:0);NAV=0;FROM=h;queueScrollNote()}
 const to=h=>{NAV=1;if(location.hash==='#'+h)show();else location.hash=h};
-addEventListener('hashchange',()=>{show();M.focus({preventScroll:true})});addEventListener('scroll',()=>{if(FROM===cur())POS[FROM]=scrollY},{passive:true});
+addEventListener('hashchange',()=>{show();M.focus({preventScroll:true})});
+
+let scrollNoteFrame=0;
+function queueScrollNote(){
+ if(!scrollNoteFrame)scrollNoteFrame=requestAnimationFrame(updateScrollNote);
+}
+function updateScrollNote(){
+ scrollNoteFrame=0;
+ const dock=$('#go1');
+ if(!dock)return;
+ const docked=getComputedStyle(dock).position==='sticky';
+ const viewport=window.visualViewport;
+ const viewportBottom=viewport?viewport.height+viewport.offsetTop:innerHeight;
+ const visibleBottom=Math.min(viewportBottom,dock.getBoundingClientRect().top);
+ const count=[...M.querySelectorAll('#opt .op')].filter(option=>option.getBoundingClientRect().bottom>visibleBottom+1).length;
+ const note=$(docked?'#dock-scroll-note':'#question-scroll-note');
+ const other=$(docked?'#question-scroll-note':'#dock-scroll-note');
+ if(!other.hidden)other.hidden=true;
+ const label=count?`下方还有 ${count} 项 ↓`:'';
+ if(note.textContent!==label)note.textContent=label;
+ if(note.hidden===Boolean(count))note.hidden=!count;
+}
+addEventListener('scroll',()=>{if(FROM===cur())POS[FROM]=scrollY;queueScrollNote()},{passive:true});
+addEventListener('resize',queueScrollNote);
+window.visualViewport?.addEventListener('resize',queueScrollNote);
+document.fonts?.ready.then(queueScrollNote);
+
 M.addEventListener('change',e=>{if(e.target.id==='go')to('p-'+e.target.value);if(e.target.id==='eras'&&e.target.value){const x=$('#find');if(x.value){x.value='';x.dispatchEvent(new Event('input',{bubbles:true}))}$('#era'+e.target.value).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});e.target.value=''}});
 M.addEventListener('input',e=>{if(e.target.id!=='find')return;const q=e.target.value.trim().toLowerCase().replace(/[·\s]+/g,' ');let n=0;document.querySelectorAll('.era').forEach(x=>{let k=0;x.querySelectorAll('.ppl a').forEach(a=>{const ok=q.split(' ').every(w=>a.dataset.s.includes(w));a.hidden=!ok;k+=ok});x.hidden=!k;n+=k});$('#none').hidden=!!n;const j=$('#jump');if(getComputedStyle(j).position==='sticky'&&j.getBoundingClientRect().top<=0)scrollTo(0,j.parentNode.querySelector('.lead').getBoundingClientRect().bottom+scrollY)});
 const TIP=t=>t===D.X?'不限数量，也可以一个都不选。':`最多选 ${MAX} 项，不分先后。`;
