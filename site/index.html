@@ -81,7 +81,7 @@ dialog{width:calc(100vw - 24px);max-height:88vh;max-height:88dvh;box-shadow:5px 
 /* 选项 */
 #opt{display:grid;gap:10px;margin:20px 8px 8px 0}#opt.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}#opt button{justify-content:flex-start;text-align:left;gap:14px;min-height:52px;padding:8px 16px 8px 12px;font:400 17px/1.55 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;box-shadow:3px 3px 0 var(--umi-ink)}#opt button i{display:grid;place-items:center;width:28px;height:28px;flex:none;border:2px solid currentColor;font:400 15px/1 var(--umi-pix)}#opt button i.xc{border-style:dashed}#opt button[aria-pressed=true] i.xc{border-style:solid}#opt button[disabled]{opacity:.35;cursor:default}
 #tip{font:400 15px/1.6 var(--umi-pix);color:var(--umi-soft);margin-top:12px}#go1{display:flex;justify-content:flex-end;align-items:center;gap:22px;margin:22px 8px 0 0}#go1 .ink{min-width:150px;min-height:50px}button.t{min-width:44px}#q.s{min-height:0;text-wrap:pretty;display:block}.more{grid-column:1/-1;font:400 15px var(--umi-pix);color:var(--umi-soft);margin-top:8px}
-.ch{width:100%}.op{display:grid}.qh{font:400 clamp(20px,2.6vw,25px)/1.4 var(--umi-pix);margin:22px 0 0}#card #q{font-size:clamp(18px,2.1vw,21px);line-height:1.75;letter-spacing:.02em;font-weight:300;margin-top:10px}#tip.on{color:var(--umi-ink)}#opt button:not([aria-pressed=true]),#opt button:not([aria-pressed=true]):hover{background:var(--umi-bg);color:var(--umi-ink)}@media(hover:hover){#opt button:not([aria-pressed=true]):hover i{box-shadow:inset 0 0 0 3px var(--umi-line)}}
+.ch{width:100%}.op{display:grid}.qh{font:400 clamp(20px,2.6vw,25px)/1.4 var(--umi-pix);margin:22px 0 0}#card #q{font-size:clamp(18px,2.1vw,21px);line-height:1.75;letter-spacing:.02em;font-weight:300;margin-top:10px}#opt button:not([aria-pressed=true]),#opt button:not([aria-pressed=true]):hover{background:var(--umi-bg);color:var(--umi-ink)}@media(hover:hover){#opt button:not([aria-pressed=true]):hover i{box-shadow:inset 0 0 0 3px var(--umi-line)}}
 .ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px 40px;margin-top:16px}.ans h4{font:400 17px/1.4 var(--umi-pix);border-bottom:2px solid var(--umi-ink);padding-bottom:6px}.ans section>div{padding:10px 0;border-bottom:1px solid var(--umi-line)}.ans section>div>span{font-size:14px;color:var(--umi-soft)}.ans .tags{margin-top:6px}
 /* 结果：三位 */
 .who3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px 56px;margin-top:clamp(48px,7vw,76px)}.w3{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px;align-content:start}.w3 .pf{grid-row:1/4}.w3 h2{font-size:clamp(23px,3vw,30px);letter-spacing:.06em;align-self:end}.w3>div{grid-column:1/-1}.role{display:flex;align-items:center;gap:10px;font:400 17px/1.4 var(--umi-pix)}.role .xc{--k:1}#top .role{justify-content:center;font-size:19px}.why{margin-top:14px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tags .tag{margin:0;padding:6px 9px;font-size:14px}#top .tags{justify-content:center}.res{margin-top:16px}.res li{border-top:1px solid var(--umi-line);padding:12px 0}.fb{display:inline-block;margin-left:8px;padding:1px 6px;border:1px solid var(--umi-ink);font:400 13px/1.5 var(--umi-pix);vertical-align:2px;white-space:nowrap}.fb.f{background:var(--umi-ink);color:var(--umi-bg)}.res small{display:block;font-size:14px;color:var(--umi-soft);line-height:1.6}.note{font-size:15px;color:var(--umi-soft);margin-top:12px}
@@ -161,8 +161,35 @@ main:has(#home){padding-block:0}#home{--gap:clamp(46px,9.5svh,112px);display:fle
 .kcard>.kph0{display:grid;place-items:center}
 .kph0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .kph0 .kico{width:60%;height:auto;aspect-ratio:1}
+.doing nav,.doing #by{display:none}
+.doing main{padding-block:clamp(16px,4vh,32px) 0}
+#quiz{max-width:1000px}
+.quiz-layout{display:grid;min-width:0}
+.quiz-answers{display:flex;flex-direction:column;min-width:0}
+#quiz .qh:focus{outline:none}
+#quiz #opt{margin-bottom:0}
+#quiz #opt .og{grid-column:1/-1}
+#quiz #opt button{scroll-margin-block:12px 84px}
+#go1{position:sticky;z-index:2;bottom:0;gap:16px;margin:14px 0 0;padding:8px 4px calc(12px + env(safe-area-inset-bottom)) 0;border-top:1px solid var(--umi-line);background:var(--umi-bg)}
+#go1 .ink{margin-left:0;min-height:46px}
+#go1 .ink:disabled{opacity:.35;cursor:default}
+#answer-status{margin-right:auto;color:var(--umi-soft);font:400 14px/1.35 var(--umi-pix);white-space:nowrap}
+@media(min-width:980px){
+  .quiz-layout{grid-template-columns:minmax(248px,1fr) minmax(0,1.85fr);gap:clamp(24px,3.2vw,44px);align-items:start}
+  #quiz #card{position:sticky;top:18px;margin-right:4px;padding:22px;box-shadow:5px 5px 0 var(--umi-ink)}
+  #quiz .chip{font-size:16px}
+  #quiz .chip .xc{width:36px;height:36px}
+  #quiz .qh{margin-top:12px}
+  #card #q{font-size:18px;line-height:1.7}
+  #quiz #tip{margin-top:0}
+  #quiz #opt{margin:10px 4px 0 0;gap:9px}
+  #quiz #opt button{font-size:16px;line-height:1.55;min-height:48px;gap:10px}
+  #quiz #opt button i{width:24px;height:24px}
+}
+@media(min-width:1180px){
+  #opt.many{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:720px){
-  .doing nav,.doing #by{display:none}
   .doing main{padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
   .qt{grid-template-columns:44px minmax(0,1fr) 44px;font-size:16px}
   .qt button{width:44px;height:44px;box-shadow:2px 2px 0 var(--umi-ink)}
@@ -181,7 +208,7 @@ main:has(#home){padding-block:0}#home{--gap:clamp(46px,9.5svh,112px);display:fle
   #opt button span{overflow-wrap:anywhere}
   #opt button i{width:23px;height:23px}
   #opt.say1 button span{font-size:16px;line-height:1.55}
-  #go1{position:sticky;z-index:2;bottom:0;display:flex;gap:12px;margin:12px 0 0;padding:8px 4px calc(10px + env(safe-area-inset-bottom)) 0;border-top:1px solid var(--umi-line);background:var(--umi-bg)}
+  #go1{gap:10px;margin-top:12px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
   #go1 .ink{flex:1;min-width:0;min-height:46px;margin-left:0;padding-inline:10px}
   #go1 .t{flex:0 0 auto}
 }
@@ -194,7 +221,7 @@ main:has(#home){padding-block:0}#home{--gap:clamp(46px,9.5svh,112px);display:fle
   #home{--gap:34px}
 }
 @media(max-height:420px){
-  #go1{position:static}
+  #quiz #card,#go1{position:static}
 }
 </style></head><body>
 <nav aria-label="页面"><a href="#home">首页</a><a href="#people">神秘学人物</a><a href="./cards/">学者卡片</a></nav>
@@ -357,17 +384,58 @@ function peek(i){const a=input(),R=four(D,a,S.pick[0]),x=[...R.hi,R.lo][i],p=x.p
 const LASTO={Q1:'G',Q2:'H',R:'T'},GRP={R:[['他相信什么','ADEHKR'],['他怎么做','BCFGPQS'],['他的学问','IJLMNO']]};
 const shuf=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const order=t=>{S.or??={};if(S.or[t.k]?.flatMap(x=>x[1]).length!==t.o.length){const z=LASTO[t.k],g=GRP[t.k];S.or[t.k]=g?[...shuf(g.map((x,i)=>i)).map(i=>[i,shuf([...g[i][1]])]),[-1,[z]]]:[[-1,[...shuf(t.o.map(o=>o[0]).filter(k=>k!==z)),...(z?[z]:[])]]];keep()}return S.or[t.k]};
+const answerCount=n=>n?`已选 ${n} 项`:'未选择';
+const quizHeading=(category,title,prompt='')=>`<div id="card">
+ <div class="ch"><span class="chip">${slot('c-'+category)}${category===4?'选一句话':D.C[category]}</span></div>
+ <h2 class="qh" tabindex="-1">${title}</h2>${prompt?`<p id="q" class="s">${prompt}</p>`:''}
+ </div>`;
+const quizActions=(count,secondary,action,label,enabled)=>`<div id="go1">
+ <span id="answer-status" role="status">${answerCount(count)}</span>${secondary}
+ <button class="ink" data-go="${action}" ${enabled?'':'disabled'}>${label}</button></div>`;
 const V={
 home(){const go=S&&!S.done&&S.i>0,fin=S&&S.done;return`<div id="home"><header id="hd"><h1><span>哪位神秘学者</span><span>与你最相似？</span></h1><p class="sub px"><span>当前 ${D.P.length} 位神秘学人物</span> · <span>${D.G.length} 个方向</span> · <span>${N} 道题</span></p></header><div id="deck" role="group" aria-label="神秘学者卡片，左右滑动可以换人"><div class="kph"><i></i><i></i><i></i><i></i><i></i></div></div><div class="kars"><button class="kar" data-d="-1" aria-label="上一张"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M7 1h2v2H7v2H5v2h2v2h2v2H7V9H5V7H3V5h2V3h2z"/></svg></button><button class="kar" data-d="1" aria-label="下一张"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M5 1H3v2h2v2h2v2H5v2H3v2h2V9h2V7h2V5H7V3H5z"/></svg></button></div><label class="stats-opt"><input type="checkbox" id="share-stats" checked>允许将这次新测试的选项和结果计入统计</label><div class="row go">${go?`<button class="ink" data-go="cont">继续答题（第 ${S.i+1} 题）</button>`:''}${fin?`<button class="ink" data-go="cont">${S.pick?'查看我的结果':'继续：选一句话'}</button>`:''}<button class="${go||fin?'':'ink'}" data-go="start">${go||fin?'重新开始':'开始测试'}</button></div><p class="all"><a class="px" href="#people">查看当前 ${D.P.length} 位神秘学人物</a></p></div>`},
 quiz(){if(!S)return V.home();if(S.done)return V.result();
  const bar=(i,t)=>`<div class="qt"><button data-go="prev" aria-label="上一题" title="上一题" ${i?'':'style="visibility:hidden"'}>${BACK}</button><span>${t}</span><button data-go="home" aria-label="先到这里，稍后继续" title="先到这里，稍后继续">${CLOSE}</button></div><div id="bar"><i style="width:${i/N*100}%"></i></div>`;
  const t=STEPS[S.i],v=val(t.k),x=t===D.X,od=order(t),pg=x?S.pg||0:0,ls=x?[od[pg],...(pg===2?[od[3]]:[])]:od;
- const b=([k,l])=>{const on=v.includes(k);return`<div class="op"><button data-o="${k}" aria-pressed="${on}"><i aria-hidden="true">${on?'✓':''}</i><span>${mark(l,D.K[t.k][k])}</span></button></div>`};
- return`<div id="quiz" class="c${t.c}">${bar(S.i,`${S.i+1} / ${N}`)}<div id="card"><div class="ch"><span class="chip">${slot('c-'+t.c)}${D.C[t.c]}</span></div><h2 class="qh">${t.h}</h2>${pg?'':`<p id="q" class="s">${mark(t.q,D.K[t.k].q)}</p>`}</div><p id="tip" role="status">${TIP(t)}</p><div id="opt">${ls.map(([g,l])=>(g<0?(GRP[t.k]?'<p class="og"></p>':''):`<p class="og">${GRP[t.k][g][0]}<small>第 ${pg+1} 页，共 3 页</small></p>`)+l.map(k=>b(t.o.find(o=>o[0]===k))).join('')).join('')}</div><div id="go1">${pg?'':'<button class="t" data-go="skip">跳过</button>'}<button class="ink" data-go="next" ${v.length||x?'':'disabled style="opacity:.35"'}>${x&&pg<2?'下一页':x?'下一步':'下一题'}</button></div></div>`},
+ const option=([key,label])=>{
+  const selected=v.includes(key);
+  return `<div class="op"><button data-o="${key}" aria-pressed="${selected}"><i aria-hidden="true">${selected?'✓':''}</i><span>${mark(label,D.K[t.k][key])}</span></button></div>`;
+ };
+ const options=ls.map(([group,keys])=>{
+  const heading=group<0?(x?'<p class="og"></p>':''):`<p class="og">${GRP[t.k][group][0]}<small>第 ${pg+1} 页，共 3 页</small></p>`;
+  return heading+keys.map(key=>option(t.o.find(item=>item[0]===key))).join('');
+ }).join('');
+ const label=x?(pg<2?'下一页':'下一步'):'下一题';
+ const skip=pg?'':'<button class="t" data-go="skip">跳过</button>';
+ return `<div id="quiz" class="c${t.c}">${bar(S.i,`${S.i+1} / ${N}`)}
+  <div class="quiz-layout">
+   ${quizHeading(t.c,t.h,pg?'':mark(t.q,D.K[t.k].q))}
+   <div class="quiz-answers">
+    <p id="tip">${TIP(t)}</p>
+    <div id="opt" class="${!x&&t.o.length>=8?'many':''}">${options}</div>
+    ${quizActions(v.length,skip,'next',label,v.length||x)}
+   </div>
+  </div></div>`;
+},
 /* 最后一步：五句话选一句，不写是谁 */
 choose(){const b=board(D,input());if(b.n<5)return`<h2>还不够</h2><p class="lead">至少要答 5 道题，才能找到和你相近的人物。你现在答了 ${b.m0} 道${b.m0>b.n?'，其中有一道选了“不会相信”，算不出相近的人，再多答几道吧':''}。</p><p class="row" style="margin-top:22px"><button class="ink" data-go="back5">回去补答</button><button data-go="redo">重新测试</button></p>`;
  if(!S.c){const sh=l=>l.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);S.c=five(D,b).map(l=>sh(l).map(id=>[id,Math.random()*3|0]));S.t=0;keep()}
- return`<div id="quiz" class="c4"><div class="qt"><button data-go="prev" aria-label="回到上一题" title="回到上一题">${BACK}</button><span>最后一步</span><button data-go="home" aria-label="先到这里，稍后继续" title="先到这里，稍后继续">${CLOSE}</button></div><div id="bar"><i style="width:100%"></i></div><div id="card"><div class="ch"><span class="chip">${slot('c-4')}选一句话</span></div><h2 class="qh">凭借直觉选最先打动你的那一句。</h2></div><p id="tip" role="status">只能选一句。</p><div id="opt" class="say1">${S.c[S.t].map(([id,n],i)=>`<div class="op"><button data-w="${i}" aria-pressed="${S.w===i}"><i aria-hidden="true">${S.w===i?'✓':''}</i><span>${D.W[id][n]}</span></button></div>`).join('')}</div><div id="go1"><button class="t" data-go="swap">${S.t?'看回上一批':'换一批'}</button><button class="ink" data-go="reveal" ${S.w==null?'disabled style="opacity:.35"':''}>就是这句</button></div></div>`},
+ const quotes=S.c[S.t].map(([id,n],i)=>{
+  const selected=S.w===i;
+  return `<div class="op"><button data-w="${i}" aria-pressed="${selected}"><i aria-hidden="true">${selected?'✓':''}</i><span>${D.W[id][n]}</span></button></div>`;
+ }).join('');
+ const swap=`<button class="t" data-go="swap">${S.t?'看回上一批':'换一批'}</button>`;
+ return `<div id="quiz" class="c4">
+  <div class="qt"><button data-go="prev" aria-label="回到上一题" title="回到上一题">${BACK}</button><span>最后一步</span><button data-go="home" aria-label="先到这里，稍后继续" title="先到这里，稍后继续">${CLOSE}</button></div>
+  <div id="bar"><i style="width:100%"></i></div>
+  <div class="quiz-layout">
+   ${quizHeading(4,'凭借直觉选最先打动你的那一句。')}
+   <div class="quiz-answers"><p id="tip">只能选一句。</p>
+    <div id="opt" class="say1">${quotes}</div>
+    ${quizActions(S.w==null?0:1,swap,'reveal','就是这句',S.w!=null)}
+   </div>
+  </div></div>`;
+},
 result(){if(!S.pick)return V.choose();const a=input(),[id,wn]=S.pick,R=four(D,a,id),p=R.me.p,he=ta(p),nl=near(D,a,p),all=p.ln.flat().length;
  const tile=(x,i,k)=>`<button class="tri1" data-x="${i}" aria-label="${k}：${x.p.zh}，契合度 ${x.pct}%，看原因"><span class="pt0 g${x.p.g}">${slot('g'+x.p.g)}${x.p.pic?`<img src="pt/${x.id}.webp" data-photo alt="" loading="lazy" decoding="async">`:''}</span><span class="px soft">${k}</span><b>${nm(x.p)}</b><span class="pc px">${x.pct}%</span></button>`;
  return`<div id="rz"><div class="hero">${pic(p)}<div><p class="px soft">与你最相似的神秘学者是</p><h1>${nm(p)}</h1><p class="en" lang="en">${p.en}${yl(p)}</p><p class="sch px">${slot('g'+p.g)}<span>${GN[p.g]}<small>${p.tr}</small></span></p><p class="say0">“${D.W[id][wn]}”</p></div></div>
@@ -390,24 +458,72 @@ addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a&&!e
 /* 长介绍和链接在 more.js 里 */
 let MW=0;const more=f=>{if(D.P[0].tx)return f&&f();if(!MW){MW=document.createElement('script');MW.src='more.js';MW.addEventListener('load',()=>{for(const p of D.P)Object.assign(p,window.UMI_MORE[p.id])});MW.addEventListener('error',()=>{MW.remove();MW=0;const w=$('#wait');if(w)w.textContent='没能打开，请检查网络后刷新页面。'});document.head.append(MW)}f&&MW.addEventListener('load',f,{once:true})};
 addEventListener('load',()=>{setTimeout(()=>{more();new Image().src='thumbs.webp';new Image().src='school.png'},500)});
-function show(stay){const h=location.hash.slice(1)||'home',p=h.match(/^p-(\w+)$/);if((p&&PI[p[1]]||h==='quiz'&&S?.done&&S.pick)&&!D.P[0].tx){M.innerHTML='<p id="wait" class="px soft" style="text-align:center;padding:20vh 0">正在打开…</p>';more(()=>show(stay));return}let n=h;if(p&&PI[p[1]]){M.innerHTML=V.person(p[1]);n='people'}else{if(!['home','quiz','people'].includes(h)||h==='quiz'&&!S)n='home';M.innerHTML=V[n]()}document.body.classList.toggle('doing',n==='quiz'&&!(S.done&&S.pick));if(n==='quiz')n='home';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));deck();if(!stay)scrollTo(0,!NAV&&FROM&&FROM!==h?POS[h]||0:0);NAV=0;FROM=h}
+function show(){const h=location.hash.slice(1)||'home',p=h.match(/^p-(\w+)$/);if((p&&PI[p[1]]||h==='quiz'&&S?.done&&S.pick)&&!D.P[0].tx){M.innerHTML='<p id="wait" class="px soft" style="text-align:center;padding:20vh 0">正在打开…</p>';more(show);return}let n=h;if(p&&PI[p[1]]){M.innerHTML=V.person(p[1]);n='people'}else{if(!['home','quiz','people'].includes(h)||h==='quiz'&&!S)n='home';M.innerHTML=V[n]()}document.body.classList.toggle('doing',n==='quiz'&&!(S.done&&S.pick));if(n==='quiz')n='home';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));deck();scrollTo(0,!NAV&&FROM&&FROM!==h?POS[h]||0:0);NAV=0;FROM=h}
 const to=h=>{NAV=1;if(location.hash==='#'+h)show();else location.hash=h};
 addEventListener('hashchange',()=>{show();M.focus({preventScroll:true})});addEventListener('scroll',()=>{if(FROM===cur())POS[FROM]=scrollY},{passive:true});
 M.addEventListener('change',e=>{if(e.target.id==='go')to('p-'+e.target.value);if(e.target.id==='eras'&&e.target.value){const x=$('#find');if(x.value){x.value='';x.dispatchEvent(new Event('input',{bubbles:true}))}$('#era'+e.target.value).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});e.target.value=''}});
 M.addEventListener('input',e=>{if(e.target.id!=='find')return;const q=e.target.value.trim().toLowerCase().replace(/[·\s]+/g,' ');let n=0;document.querySelectorAll('.era').forEach(x=>{let k=0;x.querySelectorAll('.ppl a').forEach(a=>{const ok=q.split(' ').every(w=>a.dataset.s.includes(w));a.hidden=!ok;k+=ok});x.hidden=!k;n+=k});$('#none').hidden=!!n;const j=$('#jump');if(getComputedStyle(j).position==='sticky'&&j.getBoundingClientRect().top<=0)scrollTo(0,j.parentNode.querySelector('.lead').getBoundingClientRect().bottom+scrollY)});
 const TIP=t=>t===D.X?'不限数量，也可以一个都不选。':`最多选 ${MAX} 项，不分先后。`;
-function next(){if(STEPS[S.i]===D.X&&(S.pg||0)<2){S.pg=(S.pg||0)+1;keep();show();document.activeElement?.blur();return}S.i++;if(S.i===N-1)S.pg=0;if(S.i>=N){S.i=N-1;S.done=true;const g=JSON.stringify(S.a);if(S.g!==g){S.g=g;S.c=S.pick=S.w=null;if(S.tracking)S.tracking.result=null}}keep();show();document.activeElement?.blur()}
-function pickOpt(k){const t=STEPS[S.i];let v=val(t.k).slice();if(v.includes(k))v=v.filter(x=>x!==k);else if(k===t.none)v=[k];else if(t===D.X)v=[...v.filter(x=>x!==t.none),k];else{v=v.filter(x=>x!==t.none);if(v.length>=MAX){$('#tip').textContent=`最多选 ${MAX} 项。先点掉一项再换。`;$('#tip').classList.add('on');return}v.push(k)}
- S.a[t.k]=v;keep();const a=document.activeElement?.dataset?.o,y=scrollY;show(true);scrollTo(0,y);if(a)$(`[data-o="${a}"]`)?.focus({preventScroll:true})}
+function showQuizStep(){
+ show();
+ $('#quiz .qh')?.focus({preventScroll:true});
+}
+function next(){
+ if(STEPS[S.i]===D.X&&(S.pg||0)<2){
+  S.pg=(S.pg||0)+1;
+ }else{
+  S.i++;
+  if(S.i===N-1)S.pg=0;
+  if(S.i>=N){
+   S.i=N-1;S.done=true;
+   const answers=JSON.stringify(S.a);
+   if(S.g!==answers){
+    S.g=answers;S.c=S.pick=S.w=null;
+    if(S.tracking)S.tracking.result=null;
+   }
+  }
+ }
+ keep();
+ showQuizStep();
+}
+function reflectChoices(field,selected,canProceed){
+ for(const button of M.querySelectorAll(`#opt [data-${field}]`)){
+  const chosen=selected.includes(button.dataset[field]);
+  button.setAttribute('aria-pressed',String(chosen));
+  button.querySelector('i').textContent=chosen?'✓':'';
+ }
+ $('#go1 .ink').disabled=!canProceed;
+ $('#answer-status').textContent=answerCount(selected.length);
+}
+function pickOpt(key){
+ const question=STEPS[S.i],previous=val(question.k);
+ let choices;
+ if(previous.includes(key)){
+  choices=previous.filter(option=>option!==key);
+ }else if(key===question.none){
+  choices=[key];
+ }else{
+  choices=previous.filter(option=>option!==question.none);
+  if(question!==D.X&&choices.length>=MAX){
+   $('#answer-status').textContent='先取消一项';
+   return;
+  }
+  choices.push(key);
+ }
+ S.a[question.k]=choices;
+ keep();
+ reflectChoices('o',choices,choices.length>0||question===D.X);
+}
 M.addEventListener('click',e=>{if(e.target.tagName==='DIALOG'){const q=e.target.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)e.target.close();return}const b=e.target.closest('button');if(!b||b.disabled)return;const g=b.dataset;
- if(g.o!=null)return pickOpt(g.o);if(g.x!=null)return peek(+g.x);if(g.w!=null){S.w=S.w===+g.w?null:+g.w;keep();const y=scrollY;show(1);scrollTo(0,y);$(`[data-w="${g.w}"]`)?.focus({preventScroll:true});return}
+ if(g.o!=null)return pickOpt(g.o);if(g.x!=null)return peek(+g.x);
+ if(g.w!=null){S.w=S.w===+g.w?null:+g.w;keep();reflectChoices('w',S.w==null?[]:[String(S.w)],S.w!=null);return}
  switch(g.go){case'start':track.save(S,true);S={n:N,i:0,a:{},done:false,tracking:track.start($('#share-stats')?.checked)};keep(true);return to('quiz');case'cont':track.save(S,true);return to('quiz');case'next':return next();case'skip':delete S.a[STEPS[S.i].k];if(STEPS[S.i]===D.X)S.pg=2;return next();
- case'swap':S.t=S.t?0:1;S.w=null;keep();return show();case'reveal':S.pick=S.c[S.t][S.w];if(S.tracking)S.tracking.result=S.pick[0];keep(true);return show();case'repick':S.pick=null;S.w=null;keep();return show();
- case'prev':if(S.done){S.done=false;S.i=N-1;S.pg=2}else if(STEPS[S.i]===D.X&&S.pg)S.pg--;else if(S.i)S.i--;keep();return show();
- case'back5':S.i=STEPS.findIndex(x=>x!==D.X&&!val(x.k).length);S.done=false;keep();return show();
+ case'swap':S.t=S.t?0:1;S.w=null;keep();return showQuizStep();case'reveal':S.pick=S.c[S.t][S.w];if(S.tracking)S.tracking.result=S.pick[0];keep(true);return show();case'repick':S.pick=null;S.w=null;keep();return showQuizStep();
+ case'prev':if(S.done){S.done=false;S.i=N-1;S.pg=2}else if(STEPS[S.i]===D.X&&S.pg)S.pg--;else if(S.i)S.i--;keep();return showQuizStep();
+ case'back5':S.i=STEPS.findIndex(x=>x!==D.X&&!val(x.k).length);S.done=false;keep();return showQuizStep();
  case'shut':return b.closest('dialog').close();case'shot':return shot();case'save':return saveShot();case'home':return to('home');case'redo':track.save(S,true);S=null;save(KEY,null);return to('home');
  case'share':{const R=four(D,input(),S.pick[0]),l=x=>`${x.p.zh} ${x.p.en}`;return cp([`与我最相似的神秘学者：${l(R.me)}`,`流派：${GN[R.me.p.g]}（${R.me.p.tr}）`,`“${D.W[R.me.id][S.pick[1]]}”`,`也很像我：${R.hi.map(x=>`${l(x)} ${x.pct}%`).join('、')}`,`最不像我：${l(R.lo)} ${R.lo.pct}%`,'测试和句子作者：umi（小红书 UMchinnn）'].join('\n'),'已复制')}}});
-addEventListener('keydown',e=>{if(location.hash!=='#quiz'||!S||S.done||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[1-9]$/.test(e.key)){const l=document.querySelectorAll('#opt [data-o]');l[e.key-1]?.click()}else if(e.key==='Enter'&&document.activeElement===document.body)$('[data-go=next]')?.click()});
+addEventListener('keydown',e=>{if(location.hash!=='#quiz'||!S||S.done||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[1-9]$/.test(e.key)){const l=document.querySelectorAll('#opt [data-o]');l[e.key-1]?.click()}else if(e.key==='Enter'&&(document.activeElement===document.body||document.activeElement?.matches('#quiz .qh')))$('[data-go=next]')?.click()});
 console.info("《哪位神秘学者与你最相似？》 © 2026 umi，小红书 UMchinnn，https://xhslink.com/m/2WLebFwaGSF 。题目、人物文案、匹配规则均为原创整理，转载或改编请保留作者和出处。");
 track.save(S);
 show();
