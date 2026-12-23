@@ -150,7 +150,8 @@ main:has(#home){padding-block:0}#home{--gap:clamp(46px,9.5svh,112px);display:fle
 #go1 .ink{margin-left:auto}.og{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.og small{font-size:14px;color:var(--umi-soft);white-space:nowrap}
 .th.im{background-color:color-mix(in srgb,var(--g) 30%,var(--umi-bg))}
 .yr{display:block;color:var(--umi-soft);letter-spacing:0}.ppl .en .yr{display:inline;white-space:nowrap}
-#home .stats-opt{display:flex;align-items:center;justify-content:center;gap:9px;margin:16px 0 0;font-size:14px;color:var(--umi-soft);cursor:pointer}
+#home .stats-opt{display:flex;align-items:center;justify-content:center;gap:9px;margin:clamp(18px,3.4svh,32px) 0 0;font-size:14px;color:var(--umi-soft);cursor:pointer}
+#home .stats-opt+.row.go{margin-top:12px}
 #home .stats-opt input{width:17px;height:17px;margin:0;accent-color:var(--umi-ink)}
 #home .stats-opt input:focus-visible{outline:2px solid var(--umi-ink);outline-offset:4px}
 #by #statistics-privacy{max-width:72ch}
@@ -202,7 +203,7 @@ main:has(#home){padding-block:0}#home{--gap:clamp(46px,9.5svh,112px);display:fle
 <p>参考书：《剑桥西方冥契主义与神秘主义手册》（格伦·亚历山大·马吉编，符诤译）；<span lang="en">Dictionary of Gnosis &amp; Western Esotericism</span>（<span lang="en">Wouter J. Hanegraaff</span> 主编，Brill，2006）。人物资料的来源列在各人物页。</p><p>卡牌设计参考了小红书号 42989636981 的《毁灭秩序：高塔》。人物照片来自网络，如有侵权，请联系作者删除。</p><p>每位人物的句子由 umi 根据生平和思想创作，不是本人原话。</p>
 <p>测试形式参考了 <a href="https://knowsoda.com/philosophy" target="_blank" rel="noopener">KnowSoda 的哲学测试</a>。制作中使用了 AI 工具 ChatGPT 和 Claude。</p>
 <p>© 2026 umi。转载或改编请注明作者和出处。</p>
-<p id="statistics-privacy">勾选参与答题统计后，本次答题进度、选项和结果会以随机编号保存 90 天，用于汇总分析。答题无需登录，统计库不保存姓名、联系方式或 IP。未勾选时，答题只保存在本浏览器。</p></footer>
+<p id="statistics-privacy">新测试的答题统计默认开启。开始前取消勾选，本次答题只保存在本浏览器。开启时，答题进度、选项和结果会以随机编号保存 90 天，用于汇总分析。答题无需登录，统计库不保存姓名、联系方式或 IP。</p></footer>
 <script src="cards.js" id="cardsjs" async></script><script src="data.js"></script><script src="quiz-analytics.js" data-endpoint="https://mystic-quiz-dwk.pages.dev/api/attempt"></script>
 <script>
 /* 《哪位神秘学者与你最相似？》 © 2026 umi，小红书 UMchinnn，https://xhslink.com/m/2WLebFwaGSF 。题目、人物文案、匹配规则均为原创整理，转载或改编请保留作者和出处。 */
@@ -357,7 +358,7 @@ const LASTO={Q1:'G',Q2:'H',R:'T'},GRP={R:[['他相信什么','ADEHKR'],['他怎�
 const shuf=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const order=t=>{S.or??={};if(S.or[t.k]?.flatMap(x=>x[1]).length!==t.o.length){const z=LASTO[t.k],g=GRP[t.k];S.or[t.k]=g?[...shuf(g.map((x,i)=>i)).map(i=>[i,shuf([...g[i][1]])]),[-1,[z]]]:[[-1,[...shuf(t.o.map(o=>o[0]).filter(k=>k!==z)),...(z?[z]:[])]]];keep()}return S.or[t.k]};
 const V={
-home(){const go=S&&!S.done&&S.i>0,fin=S&&S.done;return`<div id="home"><header id="hd"><h1><span>哪位神秘学者</span><span>与你最相似？</span></h1><p class="sub px"><span>当前 ${D.P.length} 位神秘学人物</span> · <span>${D.G.length} 个方向</span> · <span>${N} 道题</span></p></header><div id="deck" role="group" aria-label="神秘学者卡片，左右滑动可以换人"><div class="kph"><i></i><i></i><i></i><i></i><i></i></div></div><div class="kars"><button class="kar" data-d="-1" aria-label="上一张"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M7 1h2v2H7v2H5v2h2v2h2v2H7V9H5V7H3V5h2V3h2z"/></svg></button><button class="kar" data-d="1" aria-label="下一张"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M5 1H3v2h2v2h2v2H5v2H3v2h2V9h2V7h2V5H7V3H5z"/></svg></button></div><div class="row go">${go?`<button class="ink" data-go="cont">继续答题（第 ${S.i+1} 题）</button>`:''}${fin?`<button class="ink" data-go="cont">${S.pick?'查看我的结果':'继续：选一句话'}</button>`:''}<button class="${go||fin?'':'ink'}" data-go="start">${go||fin?'重新开始':'开始测试'}</button></div><label class="stats-opt"><input type="checkbox" id="share-stats">允许将这次新测试的选项和结果计入统计</label><p class="all"><a class="px" href="#people">查看当前 ${D.P.length} 位神秘学人物</a></p></div>`},
+home(){const go=S&&!S.done&&S.i>0,fin=S&&S.done;return`<div id="home"><header id="hd"><h1><span>哪位神秘学者</span><span>与你最相似？</span></h1><p class="sub px"><span>当前 ${D.P.length} 位神秘学人物</span> · <span>${D.G.length} 个方向</span> · <span>${N} 道题</span></p></header><div id="deck" role="group" aria-label="神秘学者卡片，左右滑动可以换人"><div class="kph"><i></i><i></i><i></i><i></i><i></i></div></div><div class="kars"><button class="kar" data-d="-1" aria-label="上一张"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M7 1h2v2H7v2H5v2h2v2h2v2H7V9H5V7H3V5h2V3h2z"/></svg></button><button class="kar" data-d="1" aria-label="下一张"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M5 1H3v2h2v2h2v2H5v2H3v2h2V9h2V7h2V5H7V3H5z"/></svg></button></div><label class="stats-opt"><input type="checkbox" id="share-stats" checked>允许将这次新测试的选项和结果计入统计</label><div class="row go">${go?`<button class="ink" data-go="cont">继续答题（第 ${S.i+1} 题）</button>`:''}${fin?`<button class="ink" data-go="cont">${S.pick?'查看我的结果':'继续：选一句话'}</button>`:''}<button class="${go||fin?'':'ink'}" data-go="start">${go||fin?'重新开始':'开始测试'}</button></div><p class="all"><a class="px" href="#people">查看当前 ${D.P.length} 位神秘学人物</a></p></div>`},
 quiz(){if(!S)return V.home();if(S.done)return V.result();
  const bar=(i,t)=>`<div class="qt"><button data-go="prev" aria-label="上一题" title="上一题" ${i?'':'style="visibility:hidden"'}>${BACK}</button><span>${t}</span><button data-go="home" aria-label="先到这里，稍后继续" title="先到这里，稍后继续">${CLOSE}</button></div><div id="bar"><i style="width:${i/N*100}%"></i></div>`;
  const t=STEPS[S.i],v=val(t.k),x=t===D.X,od=order(t),pg=x?S.pg||0:0,ls=x?[od[pg],...(pg===2?[od[3]]:[])]:od;
