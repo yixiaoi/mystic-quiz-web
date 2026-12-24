@@ -18,6 +18,13 @@
 @font-face{font-family:Pix;src:url(pixel.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;--umi-bg:light-dark(#fff,#0c0c0c);--umi-ink:light-dark(#111,#f2f2f2);--umi-soft:light-dark(#666,#a6a6a6);--umi-line:light-dark(#dedede,#333);--umi-pix:Pix,"Noto Sans SC",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(white,black)){
+  :root,:root[data-theme=light]{--umi-bg:#fff;--umi-ink:#111;--umi-soft:#666;--umi-line:#dedede}
+  :root[data-theme=dark]{--umi-bg:#0c0c0c;--umi-ink:#f2f2f2;--umi-soft:#a6a6a6;--umi-line:#333}
+  @media(prefers-color-scheme:dark){
+    :root:not([data-theme]){--umi-bg:#0c0c0c;--umi-ink:#f2f2f2;--umi-soft:#a6a6a6;--umi-line:#333}
+  }
+}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--umi-bg);color:var(--umi-ink);font:400 16px/1.85 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}h1,h2{font-weight:200;line-height:1.4;text-wrap:balance}h2{font-size:clamp(28px,4.4vw,40px);letter-spacing:.14em}h3{font:400 20px/1.5 var(--umi-pix)}
@@ -269,7 +276,7 @@ function five(D,b){const ok=b.all.filter(x=>!x.bad),rest=b.all.filter(x=>x.bad),
 const near=(D,a,p)=>D.Q.map(q=>({q,l:q.o.filter(x=>(a[q.k]||[]).includes(x[0])&&x[2][p.id]).sort((x,y)=>y[2][p.id]-x[2][p.id])})).filter(x=>x.l.length).map(x=>({...x,n:x.l[0][2][p.id]})).sort((x,y)=>y.n-x.n||D.Q.indexOf(x.q)-D.Q.indexOf(y.q));
 const far=(D,a,p)=>D.Q.map(q=>{const v=a[q.k]||[];return{q,me:q.o.filter(x=>v.includes(x[0])),he:q.o.filter(x=>x[2][p.id]===3),any:q.o.some(x=>v.includes(x[0])&&x[2][p.id])}}).filter(x=>x.me.length&&x.he.length&&!x.any);
 /* 最后的四个人：选中的、另外两个最高的、资料够多的人里最低的 */
-function four(D,a,id){const b=board(D,a),me=b.all.find(x=>x.id===id),hi=b.all.filter(x=>x.id!==id&&!x.bad).slice(0,2);let lo=b.all.filter(x=>x.id!==id&&!hi.includes(x)&&x.cov>=.6);if(!lo.length)lo=b.all.filter(x=>x.id!==id&&!hi.includes(x));return{n:b.m0,me,hi,lo:lo.at(-1)}}
+function four(D,a,id){const b=board(D,a),me=b.all.find(x=>x.id===id),hi=b.all.filter(x=>x.id!==id&&!x.bad).slice(0,2);let lo=b.all.filter(x=>x.id!==id&&!hi.includes(x)&&x.cov>=.6);if(!lo.length)lo=b.all.filter(x=>x.id!==id&&!hi.includes(x));return{n:b.m0,me,hi,lo:lo[lo.length-1]}}
 
 const D=window.UMI_MYSTICS,$=s=>document.querySelector(s),M=$('#m'),PI=Object.fromEntries(D.P.map(p=>[p.id,p])),GN=Object.fromEntries(D.G),TN=Object.fromEntries(D.T),AN=k=>D.ax[k][0];
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -300,7 +307,7 @@ async function card(){
  const say='“'+D.W[id][wn]+'”',nl=near(D,a,p),tg=[...new Set(nl.flatMap(x=>x.l.map(o=>o[3])))];
  const ds=x=>x===R.lo?{t:'想法不同',l:[...far(D,a,x.p).map(y=>y.he[0][3]),...x.hit.map(o=>o[3])]}:{t:'想法相近',l:near(D,a,x.p).map(y=>y.l[0][3])};
  const all=[p,...oth.map(x=>x.p)].map(q=>q.zh+q.en+q.yr+q.tr+GN[q.g]).join('')+say+tg.join('')+oth.map(x=>ds(x).l.join('')).join('')+'哪位神秘学者与你最相似？是流派：你们想法相近不同也和很像最测试和句子：“”当前位人物道题的答案'+D.Q.map(q=>q.o.map(o=>o[3]).join('')).join('')+'作者小红书umiUMchinnn·、0123456789%';
- await Promise.allSettled([document.fonts.load('32px Pix',all),document.fonts.load('200 80px "Noto Sans SC"',all),document.fonts.load('400 30px "Noto Sans SC"',all)]);
+ if(document.fonts?.load)await Promise.allSettled(['32px Pix','200 80px "Noto Sans SC"','400 30px "Noto Sans SC"'].map(font=>document.fonts.load(font,all)));
  const get=u=>img(u).catch(()=>null),[ph,ic,...op]=await Promise.all([
    p.pic?img(`portraits/${id}.webp`).catch(()=>get(`pt/${id}.webp`)):null,
    get('school.png'),...oth.map(x=>x.p.pic?get(`pt/${x.id}.webp`):null)
@@ -316,7 +323,7 @@ async function card(){
  if(ph)g.drawImage(ph,bx,by,bw,bh);else{g.fillRect(bx,by,bw,bh);icon(bx+(bw-384)/2,by+(bh-384)/2,384)}
  /* 左边 */
  const m=436;T('哪位神秘学者与你最相似？',X,96,px(27),M);T('与你最相似的神秘学者是：',X,186,px(27),M);
- const seg=p.zh.split('·').map((s,i,q)=>s+(i<q.length-1?'·':''));let z=86,ls;for(;;z-=2){const f=th(z,200);ls=[''];for(const q of seg){if(ls.at(-1)&&w(ls.at(-1)+q,f)>m)ls.push('');ls[ls.length-1]+=q}if(ls.every(l=>w(l,f)<=m)&&(ls.length<3||ls.length===3&&z<=64)||z<40)break}
+ const seg=p.zh.split('·').map((s,i,q)=>s+(i<q.length-1?'·':''));let z=86,ls;for(;;z-=2){const f=th(z,200);ls=[''];for(const q of seg){const line=ls[ls.length-1];if(line&&w(line+q,f)>m)ls.push('');ls[ls.length-1]+=q}if(ls.every(l=>w(l,f)<=m)&&(ls.length<3||ls.length===3&&z<=64)||z<40)break}
  let y=194;for(const l of ls){y+=z*1.2;T(l,X,y,th(z,200))}y+=50;T(p.en,X,y,fit(p.en,m,29,n=>th(n,300)),M);y+=40;T(p.yr,X,y,th(26,300),M);
  y+=60;T('与你最相似的流派是：',X,y,px(27),M);icon(X,y+18,84);T(GN[p.g],X+102,y+56,fit(GN[p.g],m-102,33),G.c);T(p.tr,X+102,y+92,fit(p.tr,m-102,24),K);y+=102;
  {let q=31,l;for(;;q--){l=wrap(say,th(q),m);if(y+50+l.length*q*1.6<834||q<26)break}y=Math.max(y+52,832-l.length*q*1.6+q);l.forEach((t,i)=>T(t,X,y+i*q*1.6,th(q)));y+=(l.length-1)*q*1.6}
@@ -330,9 +337,9 @@ async function card(){
  return new Promise((y,n)=>c.toBlob(b=>b?y(b):n(new Error('blob')),'image/png'))}
 let SHOT=null,DL=null;if(window.claude?.use)claude.use('downloads').then(d=>DL=d).catch(()=>{});
 async function shot(){const d=$('#shot'),im=$('#shot img'),m=$('#sm');im.hidden=true;m.textContent='正在生成图片';d.showModal();
- try{const b=await card();if(SHOT)URL.revokeObjectURL(SHOT.u);SHOT={b,u:URL.createObjectURL(b),n:`神秘学人物测试-${PI[S.pick[0]].zh.replace(/·/g,'')}.png`};im.src=window.claude?.use?SHOT.u:await new Promise(y=>{const r=new FileReader;r.onload=()=>y(r.result);r.readAsDataURL(b)});im.hidden=false;$('#sv').disabled=false;m.textContent=matchMedia('(hover:none)').matches?'也可以长按图片保存。':''}catch(e){m.textContent='图片没能生成，请刷新后再试一次。'}}
+ try{const b=await card();if(SHOT)URL.revokeObjectURL(SHOT.u);SHOT={b,u:URL.createObjectURL(b),n:`神秘学人物测试-${PI[S.pick[0]].zh.replace(/·/g,'')}.png`};im.src=window.claude?.use?SHOT.u:await new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result);r.onerror=r.onabort=n;r.readAsDataURL(b)});im.hidden=false;$('#sv').disabled=false;m.textContent=matchMedia('(hover:none)').matches?'也可以长按图片保存。':''}catch(e){m.textContent='图片没能生成，请刷新后再试一次。'}}
 async function saveShot(){const m=$('#sm'),hint='这里不能直接保存，请长按图片（电脑上点右键）保存。';if(!SHOT)return;
- if(!window.claude?.use){const f=new File([SHOT.b],SHOT.n,{type:'image/png'});if(matchMedia('(hover:none)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}const a=document.createElement('a');a.href=SHOT.u;a.download=SHOT.n;a.click();m.textContent='已开始下载';return}
+ if(!window.claude?.use){const f=new File([SHOT.b],SHOT.n,{type:'image/png'});if(matchMedia('(hover:none)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(error){if(error?.name==='AbortError')return}}const a=document.createElement('a');a.href=SHOT.u;a.download=SHOT.n;a.click();m.textContent='已开始下载';return}
  if(!DL){m.textContent=hint;return}
  try{await DL.save({filename:SHOT.n,data:SHOT.b});m.textContent='已保存'}catch(e){m.textContent=e?.code==='declined'?'没有保存。需要时再点一次。':e?.code==='rate_limited'?'请稍等几秒再试。':hint}}
 
@@ -378,10 +385,14 @@ const also=(p,no)=>{const l=D.P.filter(q=>q.g===p.g&&!no.some(x=>x?.id===q.id)&&
 const first=L=>{const f=n=>L[n].some(x=>x[3]==='免费');return f(1)?1:f(3)?3:L[0].length?0:L[2].length?2:L.findIndex(x=>x.length)};
 /* 学习资料，人物页和结果页共用 */
 const res=p=>`<h3>从哪里开始了解${ta(p)}</h3>${p.ln.map((l,n)=>l.length?`<details class="lk"${n===first(p.ln)?' open':''}><summary>${LN[n]}<small>${l.length} 条</small></summary>${n===4?`<p class="note" style="margin:0 0 10px 36px">${PAY}</p>`:''}<ul class="res">${l.map(([t,u,d,b])=>`<li>${out(u,t)}${fb(b)}<small>${esc(d)}</small></li>`).join('')}</ul></details>`:'').join('')}${p.src.length?`<p class="note">人物资料来源：${p.src.map(x=>out(x[1],x[0])).join('；')}</p>`:''}`;
+const readingContent=p=>`<section><h3>关于${ta(p)}</h3>${p.tx.map(text=>`<p>${text}</p>`).join('')}<p><a class="px" href="#p-${p.id}">查看${ta(p)}的介绍页</a></p></section>${p.ln.some(items=>items.length)?`<section>${res(p)}</section>`:''}`;
+const readingWait='<p class="soft" role="status">正在加载人物生平和阅读资料…</p>';
 const whys=l=>`<ul class="why1">${l.map(x=>`<li><span class="px">${x.q.s}</span><div>${x.l.map(o=>`<p>${o[1]}</p>`).join('')}</div></li>`).join('')}</ul>`;
 /* 另外三位：点开看原因 */
-function peek(i){const a=input(),R=four(D,a,S.pick[0]),x=[...R.hi,R.lo][i],p=x.p,he=ta(p),d=$('#who'),lo=i===2,f=lo?far(D,a,p).slice(0,5):near(D,a,p).slice(0,5);
- d.innerHTML=`<div class="dh"><h3>${nm(p)}</h3><button data-go="shut" aria-label="关闭">${CLOSE}</button></div><p class="px soft">${lo?'和你最不像':'也和你很像'} · 契合度 ${x.pct}%</p><p class="soft">${GN[p.g]} · ${p.tr}</p><p style="margin-top:14px">${p.tx[0]}</p>${f.length?`<h4>${lo?'你们想法不同的地方':'你们想法相近的地方'}</h4>${lo?`<ul class="why1">${f.map(y=>`<li><span class="px">${y.q.s}</span><div><p>你：${y.me.map(o=>o[3]).join('、')}</p><p>${he}：${y.he.slice(0,3).map(o=>o[3]).join('、')}</p></div></li>`).join('')}</ul>`:`<ul class="why1">${f.map(y=>`<li><span class="px">${y.q.s}</span><p>${y.l.map(o=>o[3]).join('、')}</p></li>`).join('')}</ul>`}`:''}${x.hit.length?`<p class="note">碰到你的雷点：${x.hit.map(o=>o[3]).join('、')}。</p>`:''}<p style="margin-top:16px"><a class="px" href="#p-${x.id}">查看${he}的介绍页</a></p><p class="note">契合度是和当前 ${D.P.length} 位人物比出来的。</p>`;d.showModal();d.scrollTop=0}
+function peek(i){const a=input(),R=four(D,a,S.pick[0]),lo=i===2,x=lo?R.lo:R.hi[i];
+ if(!x)return;
+ const p=x.p,he=ta(p),d=$('#who'),f=lo?far(D,a,p).slice(0,5):near(D,a,p).slice(0,5);
+ d.innerHTML=`<div class="dh"><h3>${nm(p)}</h3><button data-go="shut" aria-label="关闭">${CLOSE}</button></div><p class="px soft">${lo?'和你最不像':'也和你很像'} · 契合度 ${x.pct}%</p><p class="soft">${GN[p.g]} · ${p.tr}</p>${p.tx?.[0]?`<p style="margin-top:14px">${p.tx[0]}</p>`:''}${f.length?`<h4>${lo?'你们想法不同的地方':'你们想法相近的地方'}</h4>${lo?`<ul class="why1">${f.map(y=>`<li><span class="px">${y.q.s}</span><div><p>你：${y.me.map(o=>o[3]).join('、')}</p><p>${he}：${y.he.slice(0,3).map(o=>o[3]).join('、')}</p></div></li>`).join('')}</ul>`:`<ul class="why1">${f.map(y=>`<li><span class="px">${y.q.s}</span><p>${y.l.map(o=>o[3]).join('、')}</p></li>`).join('')}</ul>`}`:''}${x.hit.length?`<p class="note">碰到你的雷点：${x.hit.map(o=>o[3]).join('、')}。</p>`:''}<p style="margin-top:16px"><a class="px" href="#p-${x.id}">查看${he}的介绍页</a></p><p class="note">契合度是和当前 ${D.P.length} 位人物比出来的。</p>`;d.showModal();d.scrollTop=0}
 /* 选项顺序：每次测试随机排一次，存在进度里，刷新和返回都不变。“说不准”“都不影响”固定放最后 */
 const LASTO={Q1:'G',Q2:'H',R:'T'},GRP={R:[['他相信什么','ADEHKR'],['他怎么做','BCFGPQS'],['他的学问','IJLMNO']]};
 const shuf=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -440,12 +451,21 @@ choose(){const b=board(D,input());if(b.n<5)return`<h2>还不够</h2><p class="le
    </div>
   </div></div>`;
 },
-result(){if(!S.pick)return V.choose();const a=input(),[id,wn]=S.pick,R=four(D,a,id),p=R.me.p,he=ta(p),nl=near(D,a,p),all=p.ln.flat().length;
+result(){
+ if(!S.pick)return V.choose();
+ const a=input(),[id,wn]=S.pick,R=four(D,a,id);
+ if(!R.me){
+  S.pick=S.w=null;
+  if(S.tracking)S.tracking.result=null;
+  keep();
+  return V.choose();
+ }
+ const p=R.me.p,he=ta(p),nl=near(D,a,p);
  const tile=(x,i,k)=>`<button class="tri1" data-x="${i}" aria-label="${k}：${x.p.zh}，契合度 ${x.pct}%，看原因"><span class="pt0 g${x.p.g}">${slot('g'+x.p.g)}${x.p.pic?`<img src="pt/${x.id}.webp" data-photo alt="" loading="lazy" decoding="async">`:''}</span><span class="px soft">${k}</span><b>${nm(x.p)}</b><span class="pc px">${x.pct}%</span></button>`;
  return`<div id="rz"><div class="hero">${pic(p)}<div><p class="px soft">与你最相似的神秘学者是</p><h1>${nm(p)}</h1><p class="en" lang="en">${p.en}${yl(p)}</p><p class="sch px">${slot('g'+p.g)}<span>${GN[p.g]}<small>${p.tr}</small></span></p><p class="say0">“${D.W[id][wn]}”</p></div></div>
  <div class="row acts"><button class="ink" data-go="shot">保存结果图</button><button data-go="share">复制结果</button><button data-go="repick">重新选一句</button><button data-go="redo">重新测试</button></div><p id="msg" role="status" class="px"></p>
  <section><h3>你们为什么会匹配</h3>${nl.length?`<p>你答了 ${R.n} 道题，有 ${nl.length} 道和${he}想法相近。</p>${tags([...new Set(nl.map(x=>x.l[0][3]))].slice(0,6))}${warn(R.me)}<details class="dt"><summary>看看是哪几道题</summary>${whys(nl)}</details>`:`<p>你们在题目里的答案不太一样，是你选的那句话把你带到了${he}这里。</p>`}</section>
- <section><h3>关于${he}</h3>${p.tx.map(x=>`<p>${x}</p>`).join('')}<p><a class="px" href="#p-${id}">查看${he}的介绍页</a></p></section>${all?`<section>${res(p)}</section>`:''}
+ <div id="result-reading" data-person="${id}">${p.tx?readingContent(p):`<section>${readingWait}</section>`}</div>
  <section><h3>还有三位</h3><div class="tri">${R.hi.map((x,i)=>tile(x,i,'也和你很像')).join('')}${tile(R.lo,2,'和你最不像')}</div></section>
  <section><details class="dt"><summary>回看我的答案</summary><ul class="why1">${[...D.Q,D.X].filter(q=>val(q.k).length).map(q=>`<li><span class="px">${q.s}</span><p>${q.o.filter(o=>val(q.k).includes(o[0])).map(o=>o[3]).join('、')}</p></li>`).join('')}</ul></details></section></div>
  <dialog id="who"></dialog><dialog id="shot" aria-labelledby="st"><div class="dh"><h3 id="st">我的结果图</h3><button data-go="shut" aria-label="关闭">${CLOSE}</button></div><img alt="测试结果图" hidden><div class="row"><button class="ink" id="sv" data-go="save" disabled>保存图片</button><span id="sm" role="status"></span></div></dialog>`},
@@ -459,10 +479,77 @@ async function cp(t,ok,w='#msg'){const m=$(w);try{await navigator.clipboard.writ
 /* 点链接去新的一页从顶上开始，按返回、前进就回到离开时的位置 */
 let FROM='',NAV=0;const POS={},cur=()=>location.hash.slice(1)||'home';history.scrollRestoration='manual';
 addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a&&!e.defaultPrevented)NAV=1});
-/* 长介绍和链接在 more.js 里 */
-let MW=0;const more=f=>{if(D.P[0].tx)return f&&f();if(!MW){MW=document.createElement('script');MW.src='more.js';MW.addEventListener('load',()=>{for(const p of D.P)Object.assign(p,window.UMI_MORE[p.id])});MW.addEventListener('error',()=>{MW.remove();MW=0;const w=$('#wait');if(w)w.textContent='没能打开，请检查网络后刷新页面。'});document.head.append(MW)}f&&MW.addEventListener('load',f,{once:true})};
-addEventListener('load',()=>{setTimeout(()=>{more();new Image().src='thumbs.webp';new Image().src='school.png'},500)});
-function show(){const h=location.hash.slice(1)||'home',p=h.match(/^p-(\w+)$/);if((p&&PI[p[1]]||h==='quiz'&&S?.done&&S.pick)&&!D.P[0].tx){M.innerHTML='<p id="wait" class="px soft" style="text-align:center;padding:20vh 0">正在打开…</p>';more(show);return}let n=h;if(p&&PI[p[1]]){M.innerHTML=V.person(p[1]);n='people'}else{if(!['home','quiz','people'].includes(h)||h==='quiz'&&!S)n='home';M.innerHTML=V[n]()}document.body.classList.toggle('doing',n==='quiz'&&!(S.done&&S.pick));if(n==='quiz')n='home';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));deck();scrollTo(0,!NAV&&FROM&&FROM!==h?POS[h]||0:0);NAV=0;FROM=h;queueScrollNote()}
+/* 长介绍和链接可以单独重试，匹配结果直接由题库生成。 */
+let readingRequest=null;
+function loadReading(){
+ if(D.P[0].tx)return Promise.resolve();
+ if(!readingRequest){
+  readingRequest=new Promise((resolve,reject)=>{
+   const script=document.createElement('script');
+   const fail=()=>{
+    clearTimeout(timeout);
+    script.remove();
+    reject(new Error('Reading material unavailable'));
+   };
+   const timeout=setTimeout(fail,10000);
+   script.src='more.js';
+   script.onerror=fail;
+   script.onload=()=>{
+    const reading=window.UMI_MORE;
+    if(!reading||!D.P.every(p=>reading[p.id]?.tx&&reading[p.id]?.ln&&reading[p.id]?.src)){fail();return;}
+    clearTimeout(timeout);
+    for(const p of D.P)Object.assign(p,reading[p.id]);
+    resolve();
+   };
+   document.head.append(script);
+  }).catch(error=>{
+   readingRequest=null;
+   throw error;
+  });
+ }
+ return readingRequest;
+}
+function fillResultReading(target){
+ const person=PI[target.dataset.person];
+ target.innerHTML=`<section>${readingWait}</section>`;
+ loadReading().then(()=>{
+  if(target.isConnected)target.innerHTML=readingContent(person);
+ }).catch(()=>{
+  if(target.isConnected)target.innerHTML='<section><p class="soft" role="status">人物资料暂时没能加载。</p><button class="t" data-go="retry-reading">重新加载资料</button></section>';
+ });
+}
+addEventListener('load',()=>{setTimeout(()=>{loadReading().catch(()=>{});new Image().src='thumbs.webp';new Image().src='school.png'},500)});
+function show(){
+ const h=cur(),person=h.match(/^p-(\w+)$/);
+ let view=h;
+ if(person&&PI[person[1]]){
+  view='people';
+  const p=PI[person[1]];
+  if(p.tx){
+   M.innerHTML=V.person(p.id);
+  }else{
+   M.innerHTML=`<section id="wait" style="padding:12vh 0">${readingWait}</section>`;
+   const wait=$('#wait');
+   loadReading().then(()=>{
+    if(wait.isConnected&&cur()===h)show();
+   }).catch(()=>{
+    if(wait.isConnected)wait.innerHTML='<p class="soft" role="status">人物资料暂时没能加载。</p><button class="t" data-go="retry-person">重新加载资料</button><p><a href="#people">返回人物列表</a></p>';
+   });
+  }
+ }else{
+  if(!['home','quiz','people'].includes(h)||h==='quiz'&&!S)view='home';
+  M.innerHTML=V[view]();
+  const reading=$('#result-reading');
+  if(reading&&!PI[reading.dataset.person].tx)fillResultReading(reading);
+ }
+ document.body.classList.toggle('doing',view==='quiz'&&!(S.done&&S.pick));
+ if(view==='quiz')view='home';
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ deck();
+ scrollTo(0,!NAV&&FROM&&FROM!==h?POS[h]||0:0);
+ NAV=0;FROM=h;
+ queueScrollNote();
+}
 const to=h=>{NAV=1;if(location.hash==='#'+h)show();else location.hash=h};
 addEventListener('hashchange',()=>{show();M.focus({preventScroll:true})});
 
@@ -550,7 +637,8 @@ M.addEventListener('click',e=>{if(e.target.tagName==='DIALOG'){const q=e.target.
  switch(g.go){case'start':track.save(S,true);S={n:N,i:0,a:{},done:false,tracking:track.start($('#share-stats')?.checked)};keep(true);return to('quiz');case'cont':track.save(S,true);return to('quiz');case'next':return next();case'skip':delete S.a[STEPS[S.i].k];if(STEPS[S.i]===D.X)S.pg=2;return next();
  case'swap':S.t=S.t?0:1;S.w=null;keep();return showQuizStep();case'reveal':S.pick=S.c[S.t][S.w];if(S.tracking)S.tracking.result=S.pick[0];keep(true);return show();case'repick':S.pick=null;S.w=null;keep();return showQuizStep();
  case'prev':if(S.done){S.done=false;S.i=N-1;S.pg=2}else if(STEPS[S.i]===D.X&&S.pg)S.pg--;else if(S.i)S.i--;keep();return showQuizStep();
- case'back5':S.i=STEPS.findIndex(x=>x!==D.X&&!val(x.k).length);S.done=false;keep();return showQuizStep();
+ case'back5':S.i=D.Q.findIndex(q=>!real(D,input(),q).length);S.done=false;keep();return showQuizStep();
+ case'retry-reading':return fillResultReading($('#result-reading'));case'retry-person':return show();
  case'shut':return b.closest('dialog').close();case'shot':return shot();case'save':return saveShot();case'home':return to('home');case'redo':track.save(S,true);S=null;save(KEY,null);return to('home');
  case'share':{const R=four(D,input(),S.pick[0]),l=x=>`${x.p.zh} ${x.p.en}`;return cp([`与我最相似的神秘学者：${l(R.me)}`,`流派：${GN[R.me.p.g]}（${R.me.p.tr}）`,`“${D.W[R.me.id][S.pick[1]]}”`,`也很像我：${R.hi.map(x=>`${l(x)} ${x.pct}%`).join('、')}`,`最不像我：${l(R.lo)} ${R.lo.pct}%`,'测试和句子作者：umi（小红书 UMchinnn）'].join('\n'),'已复制')}}});
 addEventListener('keydown',e=>{if(location.hash!=='#quiz'||!S||S.done||e.metaKey||e.ctrlKey||e.altKey)return;if(/^[1-9]$/.test(e.key)){const l=document.querySelectorAll('#opt [data-o]');l[e.key-1]?.click()}else if(e.key==='Enter'&&(document.activeElement===document.body||document.activeElement?.matches('#quiz .qh')))$('[data-go=next]')?.click()});
